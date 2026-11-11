@@ -1,5 +1,4 @@
 #!/bin/sh
-echo "Ensure you have git-committed!"
 git checkout wip
 git commit -am "WIP $(date -Iseconds)"
 git push dev
