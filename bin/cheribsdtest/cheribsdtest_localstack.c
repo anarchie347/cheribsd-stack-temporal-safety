@@ -3,6 +3,7 @@
 #include "cheribsdtest.h"
 
 
+#ifdef __CHERI_PURE_CAPABILITY__
 
 CHERIBSDTEST(
     localstack,
@@ -26,3 +27,5 @@ CHERIBSDTEST(
     cheri_perms_t has_sl = cheri_perms_get(hp_ptr) & CHERI_PERM_STORE_LOCAL_CAP;
     CHERIBSDTEST_VERIFY2(has_sl == 0, "Heap capabilities have STORE_LOCAL");
 }
+
+#endif
