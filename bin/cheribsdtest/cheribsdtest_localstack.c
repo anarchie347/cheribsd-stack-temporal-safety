@@ -1,5 +1,6 @@
 #include <cheriintrin.h>
 #include <stdlib.h>
+#include <stdio.h>
 #include "cheribsdtest.h"
 
 #ifdef __CHERI_PURE_CAPABILITY__
