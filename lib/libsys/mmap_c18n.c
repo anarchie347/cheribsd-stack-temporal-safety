@@ -14,6 +14,8 @@
 
 #include <cheri/cherireg.h>
 #include <cheriintrin.h>
+#include <stdlib.h>
+
 
 #include "libc_private.h"
 
