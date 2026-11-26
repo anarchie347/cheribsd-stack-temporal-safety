@@ -13,7 +13,7 @@ CHERIBSDTEST(
     int x = 42;
     int *xptr = &x;
     cheri_perms_t has_glob = cheri_perms_get(xptr) & CHERI_PERM_GLOBAL;
-    CHERIBSDTEST(0, "error message");
+    CHERIBSDTEST_VERIFY2(0, "error message");
     CHERIBSDTEST_VERIFY2(has_glob == 0, "Stack capabilities are not LOCAL");
 
 
