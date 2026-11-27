@@ -887,6 +887,7 @@ get_or_create_untrusted_stk(compart_id_t cid, struct stk_table **tablep)
 
 #ifdef CHERI_STACK_TEMP_SAFETY
 	char *ts_enabled = getenv("CHERI_STACK_TEMP_SAFETY");
+	dbg("DEBUG MESSAGE");
 	if (ts_enabled != NULL && strcmp(ts_enabled, "yes") == 0 ) {
     	stk = cheri_perms_clear(stk, CHERI_PERM_GLOBAL);
 	}
