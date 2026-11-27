@@ -83,6 +83,7 @@
 #include "rtld_c18n.h"
 #include "rtld_libc.h"
 #include "rtld_utrace.h"
+#include "rtld_printf.h"
 
 _Static_assert(
     TRUSTED_FRAME_SIZE * sizeof(uintptr_t) == sizeof(struct trusted_frame),
@@ -887,7 +888,7 @@ get_or_create_untrusted_stk(compart_id_t cid, struct stk_table **tablep)
 
 #ifdef CHERI_STACK_TEMP_SAFETY
 	char *ts_enabled = getenv("CHERI_STACK_TEMP_SAFETY");
-	dbg("DEBUG MESSAGE");
+	rtld_printf("MY MESSAGE HERE");
 	if (ts_enabled != NULL && strcmp(ts_enabled, "yes") == 0 ) {
     	stk = cheri_perms_clear(stk, CHERI_PERM_GLOBAL);
 	}
