@@ -1313,7 +1313,7 @@ tramp_hook_impl(int event, const struct tramp_header *hdr,
 			sym = symname(hdr->defobj, hdr->symnum);
 		callee = comparts.data[index_to_cid(tf->callee)].name;
 		caller = comparts.data[index_to_cid(tf->caller)].name;
-		rtld_printf("%s->%s", callee, caller);
+		rtld_printf("%s->%s\n", callee, caller);
 		memcpy(ut.sig, C18N_UTRACE_SIG, C18N_UTRACE_SIG_SZ);
 		ut.event = event;
 		ut.symnum = hdr->symnum;
