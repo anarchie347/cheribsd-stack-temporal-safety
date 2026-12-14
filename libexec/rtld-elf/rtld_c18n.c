@@ -890,6 +890,7 @@ get_or_create_untrusted_stk(compart_id_t cid, struct stk_table **tablep)
 	char *ts_enabled = getenv("CHERI_STACK_TEMP_SAFETY");
 	rtld_printf("MY MESSAGE HERE, %s", ts_enabled);
 	if (ts_enabled != NULL && strcmp(ts_enabled, "yes") == 0 ) {
+		rtld_printf("CLEARING");
     	stk = cheri_perms_clear(stk, CHERI_PERM_GLOBAL);
 	}
 #endif
