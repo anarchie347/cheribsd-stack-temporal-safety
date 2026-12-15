@@ -1295,6 +1295,16 @@ resize_table(int exp)
 }
 
 void
+tramp_hook_spclear();
+
+void
+tramp_hook_spclear(int event, const struct tramp_header *hdr,
+    const struct trusted_frame *tf) {
+	tf->state.sp = cheri_perms_clear(tf->state.sp, CHERI_PERM_GLOBAL)
+	rtld_printf("im clearing stoof");
+}
+
+void
 tramp_hook_impl(int, const struct tramp_header *, const struct trusted_frame *);
 
 void
@@ -1313,7 +1323,6 @@ tramp_hook_impl(int event, const struct tramp_header *hdr,
 			sym = symname(hdr->defobj, hdr->symnum);
 		callee = comparts.data[index_to_cid(tf->callee)].name;
 		caller = comparts.data[index_to_cid(tf->caller)].name;
-		rtld_printf("%s->%s\n", callee, caller);
 		memcpy(ut.sig, C18N_UTRACE_SIG, C18N_UTRACE_SIG_SZ);
 		ut.event = event;
 		ut.symnum = hdr->symnum;
@@ -1330,6 +1339,13 @@ tramp_hook_impl(int event, const struct tramp_header *hdr,
 	}
 	if (ld_compartment_overhead != NULL)
 		getpid();
+	
+#ifdef CHERI_STACK_TEMP_SAFETY
+	char *ts_enabled = getenv("CHERI_STACK_TEMP_SAFETY");
+	if (ts_enabled != null) {
+		tramp_hook_spclear(event, hdr, tf);
+	}
+#endif
 }
 
 #define	C18N_MAX_TRAMP_SIZE	768
