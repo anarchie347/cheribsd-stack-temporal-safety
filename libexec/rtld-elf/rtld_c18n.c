@@ -1300,7 +1300,8 @@ tramp_hook_spclear(const struct trusted_frame *tf);
 
 void
 tramp_hook_spclear(const struct trusted_frame *tf) {
-	tf->state.sp = cheri_perms_clear(tf->state.sp, CHERI_PERM_GLOBAL);
+	//tf->state.sp = cheri_perms_clear(tf->state.sp, CHERI_PERM_GLOBAL);
+	(void)tf;
 	rtld_printf("im clearing stoof");
 }
 #endif
