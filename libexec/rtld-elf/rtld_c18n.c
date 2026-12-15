@@ -1343,7 +1343,7 @@ tramp_hook_impl(int event, const struct tramp_header *hdr,
 	
 #ifdef CHERI_STACK_TEMP_SAFETY
 	char *ts_enabled = getenv("CHERI_STACK_TEMP_SAFETY");
-	if (ts_enabled != null) {
+	if (ts_enabled != NULL) {
 		tramp_hook_spclear(event, hdr, tf);
 	}
 #endif
