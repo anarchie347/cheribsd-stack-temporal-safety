@@ -150,6 +150,11 @@ const char *ld_compartment_switch_count;
 /* Do not use the fast paths in trampolines for self-transitions */
 const char *ld_compartment_no_fast_path;
 
+#ifdef CHERI_STACK_TEMP_SAFETY
+/* enable cheri stack temp safety */
+const char *ld_cheri_stack_temp_safetty;
+#endif
+
 /* Compartmentalisation information exported to the kernel */
 static struct cheri_c18n_info *c18n_info;
 struct rtld_c18n_stats *c18n_stats;
@@ -887,9 +892,8 @@ get_or_create_untrusted_stk(compart_id_t cid, struct stk_table **tablep)
 	stk = create_stk(size);
 
 #ifdef CHERI_STACK_TEMP_SAFETY
-	char *ts_enabled = getenv("CHERI_STACK_TEMP_SAFETY");
-	rtld_printf("MY MESSAGE HERE, %s\n", ts_enabled);
-	if (ts_enabled != NULL && strcmp(ts_enabled, "yes") == 0 ) {
+	rtld_printf("MY MESSAGE HERE, %s\n", ld_cheri_stack_temp_safety);
+	if (ld_cheri_stack_temp_safety != NULL) {
 		rtld_printf("CLEARING\n");
     	stk = cheri_perms_clear(stk, CHERI_PERM_GLOBAL);
 	}
@@ -1342,8 +1346,7 @@ tramp_hook_impl(int event, const struct tramp_header *hdr,
 		getpid();
 	
 #ifdef CHERI_STACK_TEMP_SAFETY
-	char *ts_enabled = getenv("CHERI_STACK_TEMP_SAFETY");
-	if (ts_enabled != NULL) {
+	if (ld_cheri_stack_temp_safety) {
 		tramp_hook_spclear(tf);
 	}
 #endif

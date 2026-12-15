@@ -72,6 +72,10 @@ tramp_compile(char **entry, const struct tramp_data *data)
 	bool count = ld_compartment_switch_count != NULL;
 	bool hook = ld_compartment_utrace != NULL ||
 	    ld_compartment_overhead != NULL;
+#ifdef CHERI_STACK_TEMP_SAFETY
+	hook |= ld_cheri_stack_temp_safety != NULL;
+#endif
+	
 
 #define	COPY_VALUE(val)	({				\
 	size_t _old_size = size;			\
@@ -160,7 +164,8 @@ tramp_compile(char **entry, const struct tramp_data *data)
 	 * - INDIRECT:	0b0001
 	 *
 	 * The computation starts with bits [51:48] of a mask, which encodes the
-	 * maximum number of return value registers that can be used. This is
+	 * ma				\
+})ximum number of return value registers that can be used. This is
 	 * usually 0b1111 but can be different if the call is a tail-call.
 	 *
 	 * We then compute the minumum of this number and the number of return

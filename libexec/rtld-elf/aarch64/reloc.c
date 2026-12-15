@@ -273,8 +273,7 @@ _rtld_relocate_nonplt_self(Elf_Dyn *dynp, Elf_Auxinfo *aux)
 			    relocbase, pcc, (Elf_Addr)(uintptr_t)relocbase,
 			    rela->r_addend, use_code_bounds);
 // #ifdef CHERI_STACK_TEMP_SAFETY
-// 			char *ts_enabled = getenv("CHERI_STACK_TEMP_SAFETY");
-// 			if (ts_enabled != NULL && strcmp(ts_enabled, "yes") == 0) {
+// 			if (ld_cheri_stack_temp_safety) {
 // 				*where = (Elf_addr *)cheri_perms_clear(*where, CHERI_PERM_STORE_LOCAL_CAP);
 // 			}
 // #endif
