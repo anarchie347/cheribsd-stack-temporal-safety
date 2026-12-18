@@ -14,6 +14,9 @@
 
 #include <cheri/cherireg.h>
 #include <cheriintrin.h>
+#include <stdlib.h>
+#include <string.h>
+
 
 #include "libc_private.h"
 
@@ -32,7 +35,10 @@ __mmap(void *addr, size_t len, int prot, int flags, int fd, off_t offset)
 		perms |= CHERI_PERM_EXECUTIVE;
 #endif
 #ifdef CHERI_STACK_TEMP_SAFETY
-    perms |= CHERI_PERM_STORE_LOCAL_CAP;
+	char *ts_enabled = getenv("CHERI_STACK_TEMP_SAFETY");
+	if (ts_enabled != NULL && strcmp(ts_enabled, "yes") == 0 ) {
+    	perms |= CHERI_PERM_STORE_LOCAL_CAP;
+	}
 #endif
 		ret = cheri_perms_clear(ret, perms);
 	}

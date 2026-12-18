@@ -72,6 +72,10 @@ tramp_compile(char **entry, const struct tramp_data *data)
 	bool count = ld_compartment_switch_count != NULL;
 	bool hook = ld_compartment_utrace != NULL ||
 	    ld_compartment_overhead != NULL;
+#ifdef CHERI_STACK_TEMP_SAFETY
+	hook |= ld_cheri_stack_temp_safety != NULL;
+#endif
+	
 
 #define	COPY_VALUE(val)	({				\
 	size_t _old_size = size;			\

@@ -44,6 +44,9 @@ extern const char *ld_compartment_unwind;
 extern const char *ld_compartment_stats;
 extern const char *ld_compartment_switch_count;
 extern const char *ld_compartment_no_fast_path;
+#ifdef CHERI_STACK_TEMP_SAFETY
+extern const char *ld_cheri_stack_temp_safety;
+#endif
 extern struct rtld_c18n_stats *c18n_stats;
 
 /*

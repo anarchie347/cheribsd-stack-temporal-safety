@@ -76,12 +76,14 @@
 #include <signal.h>
 #include <stdatomic.h>
 #include <stdlib.h>
+#include <string.h>
 
 #include "debug.h"
 #include "rtld.h"
 #include "rtld_c18n.h"
 #include "rtld_libc.h"
 #include "rtld_utrace.h"
+#include "rtld_printf.h"
 
 _Static_assert(
     TRUSTED_FRAME_SIZE * sizeof(uintptr_t) == sizeof(struct trusted_frame),
@@ -147,6 +149,11 @@ const char *ld_compartment_switch_count;
 
 /* Do not use the fast paths in trampolines for self-transitions */
 const char *ld_compartment_no_fast_path;
+
+#ifdef CHERI_STACK_TEMP_SAFETY
+/* enable cheri stack temp safety */
+const char *ld_cheri_stack_temp_safety = NULL;
+#endif
 
 /* Compartmentalisation information exported to the kernel */
 static struct cheri_c18n_info *c18n_info;
@@ -885,7 +892,11 @@ get_or_create_untrusted_stk(compart_id_t cid, struct stk_table **tablep)
 	stk = create_stk(size);
 
 #ifdef CHERI_STACK_TEMP_SAFETY
-    stk = cheri_perms_clear(stk, CHERI_PERM_GLOBAL);
+	rtld_printf("MY MESSAGE HERE, %s\n", ld_cheri_stack_temp_safety);
+	if (ld_cheri_stack_temp_safety != NULL) {
+		rtld_printf("CLEARING\n");
+    	stk = cheri_perms_clear(stk, CHERI_PERM_GLOBAL);
+	}
 #endif
 
 	table->meta->compart_stk[cid] = (struct stk_table_stk_info) {
@@ -1287,6 +1298,17 @@ resize_table(int exp)
 	}
 }
 
+#ifdef CHERI_STACK_TEMP_SAFETY
+void
+tramp_hook_spclear(const struct trusted_frame *tf);
+
+void
+tramp_hook_spclear(const struct trusted_frame *tf) {
+	//tf->state.sp = cheri_perms_clear(tf->state.sp, CHERI_PERM_GLOBAL);
+	(void)tf;
+	rtld_printf("im clearing stoof\n");
+}
+#endif
 void
 tramp_hook_impl(int, const struct tramp_header *, const struct trusted_frame *);
 
@@ -1306,7 +1328,6 @@ tramp_hook_impl(int event, const struct tramp_header *hdr,
 			sym = symname(hdr->defobj, hdr->symnum);
 		callee = comparts.data[index_to_cid(tf->callee)].name;
 		caller = comparts.data[index_to_cid(tf->caller)].name;
-
 		memcpy(ut.sig, C18N_UTRACE_SIG, C18N_UTRACE_SIG_SZ);
 		ut.event = event;
 		ut.symnum = hdr->symnum;
@@ -1323,6 +1344,12 @@ tramp_hook_impl(int event, const struct tramp_header *hdr,
 	}
 	if (ld_compartment_overhead != NULL)
 		getpid();
+	
+#ifdef CHERI_STACK_TEMP_SAFETY
+	if (ld_cheri_stack_temp_safety != NULL) {
+		tramp_hook_spclear(tf);
+	}
+#endif
 }
 
 #define	C18N_MAX_TRAMP_SIZE	768

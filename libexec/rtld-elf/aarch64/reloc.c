@@ -48,6 +48,9 @@
 #include "cheri_reloc.h"
 #endif
 
+#include <cheri/cheric.h>
+#include <string.h>
+
 /*
  * It is possible for the compiler to emit relocations for unaligned data.
  * We handle this situation with these inlines.
@@ -269,6 +272,11 @@ _rtld_relocate_nonplt_self(Elf_Dyn *dynp, Elf_Auxinfo *aux)
 			*(uintcap_t *)where = init_cap_from_fragment(where,
 			    relocbase, pcc, (Elf_Addr)(uintptr_t)relocbase,
 			    rela->r_addend, use_code_bounds);
+// #ifdef CHERI_STACK_TEMP_SAFETY
+// 			if (ld_cheri_stack_temp_safety) {
+// 				*where = (Elf_addr *)cheri_perms_clear(*where, CHERI_PERM_STORE_LOCAL_CAP);
+// 			}
+// #endif
 			break;
 		default:
 			__builtin_trap();

@@ -484,6 +484,9 @@ static struct ld_env_var_desc ld_env_vars[] = {
 	LD_ENV_DESC(COMPARTMENT_STATS, false),
 	LD_ENV_DESC(COMPARTMENT_SWITCH_COUNT, false),
 	LD_ENV_DESC(COMPARTMENT_NO_FAST_PATH, false),
+#ifdef CHERI_STACK_TEMP_SAFETY
+	LD_ENV_DESC(CHERI_STACK_TEMP_SAFETY, false),
+#endif
 #endif
 };
 
@@ -934,6 +937,9 @@ _rtld(Elf_Addr *sp, func_ptr_type *exit_proc, Obj_Entry **objp)
 	    LD_COMPARTMENT_SWITCH_COUNT);
 	ld_compartment_no_fast_path = ld_get_env_var(
 	    LD_COMPARTMENT_NO_FAST_PATH);
+#ifdef CHERI_STACK_TEMP_SAFETY
+	ld_cheri_stack_temp_safety = ld_get_env_var(LD_CHERI_STACK_TEMP_SAFETY);
+#endif
 	/*
 	 * DISABLE takes precedence over ENABLE.
 	 */

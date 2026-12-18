@@ -97,4 +97,8 @@ CFLAGS+=	-DCHERIBSD_C18N_TESTS
 ELF_FEATURES+=	+cheric18n
 .endif
 
+.ifdef CHERI_STACK_TEMP_SAFETY
+SRCS+= cheribsdtest_localstack.c
+.endif
+
 .include <bsd.prog.mk>
