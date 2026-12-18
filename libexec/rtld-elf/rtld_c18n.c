@@ -152,7 +152,7 @@ const char *ld_compartment_no_fast_path;
 
 #ifdef CHERI_STACK_TEMP_SAFETY
 /* enable cheri stack temp safety */
-const char *ld_cheri_stack_temp_safety;
+const char *ld_cheri_stack_temp_safety = NULL;
 #endif
 
 /* Compartmentalisation information exported to the kernel */
