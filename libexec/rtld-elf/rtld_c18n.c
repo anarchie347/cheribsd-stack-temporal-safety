@@ -1310,7 +1310,7 @@ tramp_hook_spclear(struct trusted_frame *tf) {
 }
 #endif
 void
-tramp_hook_impl(int, struct tramp_header *, const struct trusted_frame *);
+tramp_hook_impl(int, struct tramp_header *, struct trusted_frame *);
 
 void
 tramp_hook_impl(int event, const struct tramp_header *hdr,
