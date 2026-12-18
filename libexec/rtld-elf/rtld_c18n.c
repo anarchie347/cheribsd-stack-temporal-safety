@@ -893,7 +893,7 @@ get_or_create_untrusted_stk(compart_id_t cid, struct stk_table **tablep)
 
 #ifdef CHERI_STACK_TEMP_SAFETY
 	rtld_printf("MY MESSAGE HERE, %s\n", ld_cheri_stack_temp_safety);
-	if (ld_cheri_stack_temp_safety != NULL) {
+	if (false && ld_cheri_stack_temp_safety != NULL) {
 		rtld_printf("CLEARING\n");
     	stk = cheri_perms_clear(stk, CHERI_PERM_GLOBAL);
 	}
@@ -1346,7 +1346,7 @@ tramp_hook_impl(int event, const struct tramp_header *hdr,
 		getpid();
 	
 #ifdef CHERI_STACK_TEMP_SAFETY
-	if (ld_cheri_stack_temp_safety != NULL) {
+	if (false && ld_cheri_stack_temp_safety != NULL) {
 		tramp_hook_spclear(tf);
 	}
 #endif
