@@ -35,8 +35,7 @@ __mmap(void *addr, size_t len, int prot, int flags, int fd, off_t offset)
 		perms |= CHERI_PERM_EXECUTIVE;
 #endif
 #ifdef CHERI_STACK_TEMP_SAFETY
-	char *ts_enabled = getenv("CHERI_STACK_TEMP_SAFETY");
-	if (ts_enabled != NULL && strcmp(ts_enabled, "yes") == 0 ) {
+	if (getenv("LD_CHERI_STACK_TEMP_SAFETY") != NULL) {
     	perms |= CHERI_PERM_STORE_LOCAL_CAP;
 	}
 #endif
