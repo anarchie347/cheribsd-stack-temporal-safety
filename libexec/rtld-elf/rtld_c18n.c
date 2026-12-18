@@ -1346,7 +1346,7 @@ tramp_hook_impl(int event, const struct tramp_header *hdr,
 		getpid();
 	
 #ifdef CHERI_STACK_TEMP_SAFETY
-	if (ld_cheri_stack_temp_safety) {
+	if (ld_cheri_stack_temp_safety != NULL) {
 		tramp_hook_spclear(tf);
 	}
 #endif
