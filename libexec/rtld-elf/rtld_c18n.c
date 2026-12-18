@@ -1298,17 +1298,6 @@ resize_table(int exp)
 	}
 }
 
-#ifdef CHERI_STACK_TEMP_SAFETY
-void
-tramp_hook_spclear(const struct trusted_frame *tf);
-
-void
-tramp_hook_spclear(const struct trusted_frame *tf) {
-	//tf->state.sp = cheri_perms_clear(tf->state.sp, CHERI_PERM_GLOBAL);
-	(void)tf;
-	rtld_printf("im clearing stoof\n");
-}
-#endif
 void
 tramp_hook_impl(int, const struct tramp_header *, const struct trusted_frame *);
 
@@ -1344,12 +1333,6 @@ tramp_hook_impl(int event, const struct tramp_header *hdr,
 	}
 	if (ld_compartment_overhead != NULL)
 		getpid();
-	
-#ifdef CHERI_STACK_TEMP_SAFETY
-	if (ld_cheri_stack_temp_safety != NULL) {
-		tramp_hook_spclear(tf);
-	}
-#endif
 }
 
 #define	C18N_MAX_TRAMP_SIZE	768
