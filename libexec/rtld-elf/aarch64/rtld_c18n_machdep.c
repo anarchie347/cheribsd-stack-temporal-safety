@@ -73,7 +73,7 @@ tramp_compile(char **entry, const struct tramp_data *data)
 	bool hook = ld_compartment_utrace != NULL ||
 	    ld_compartment_overhead != NULL;
 #ifdef CHERI_STACK_TEMP_SAFETY
-	hook |= false && ld_cheri_stack_temp_safety != NULL;
+	hook |= ld_cheri_stack_temp_safety != NULL;
 #endif
 	
 
