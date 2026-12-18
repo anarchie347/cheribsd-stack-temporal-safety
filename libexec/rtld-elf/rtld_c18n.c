@@ -1300,21 +1300,21 @@ resize_table(int exp)
 
 #ifdef CHERI_STACK_TEMP_SAFETY
 void
-tramp_hook_spclear(const struct trusted_frame *tf);
+tramp_hook_spclear(struct trusted_frame *tf);
 
 void
-tramp_hook_spclear(const struct trusted_frame *tf) {
-	//tf->state.sp = cheri_perms_clear(tf->state.sp, CHERI_PERM_GLOBAL);
+tramp_hook_spclear(struct trusted_frame *tf) {
+	tf->state.sp = cheri_perms_clear(tf->state.sp, CHERI_PERM_GLOBAL);
 	(void)tf;
 	rtld_printf("im clearing stoof");
 }
 #endif
 void
-tramp_hook_impl(int, const struct tramp_header *, const struct trusted_frame *);
+tramp_hook_impl(int, struct tramp_header *, const struct trusted_frame *);
 
 void
 tramp_hook_impl(int event, const struct tramp_header *hdr,
-    const struct trusted_frame *tf)
+    struct trusted_frame *tf)
 {
 	const char *sym;
 	const char *callee;
