@@ -46,7 +46,6 @@
 size_t
 tramp_compile(char **entry, const struct tramp_data *data)
 {
-	rtld_printf("COMPILING\n");
 #define IMPORT(template)				\
 	extern const uint32_t tramp_##template[];	\
 	extern const size_t size_tramp_##template
