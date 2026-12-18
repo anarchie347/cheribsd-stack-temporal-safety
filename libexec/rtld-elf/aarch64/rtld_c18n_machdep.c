@@ -46,6 +46,7 @@
 size_t
 tramp_compile(char **entry, const struct tramp_data *data)
 {
+	rtld_printf("COMPILING\n");
 #define IMPORT(template)				\
 	extern const uint32_t tramp_##template[];	\
 	extern const size_t size_tramp_##template
@@ -164,8 +165,7 @@ tramp_compile(char **entry, const struct tramp_data *data)
 	 * - INDIRECT:	0b0001
 	 *
 	 * The computation starts with bits [51:48] of a mask, which encodes the
-	 * ma				\
-})ximum number of return value registers that can be used. This is
+	 * maximum number of return value registers that can be used. This is
 	 * usually 0b1111 but can be different if the call is a tail-call.
 	 *
 	 * We then compute the minumum of this number and the number of return
