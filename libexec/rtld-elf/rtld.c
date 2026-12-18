@@ -935,7 +935,9 @@ _rtld(Elf_Addr *sp, func_ptr_type *exit_proc, Obj_Entry **objp)
 	ld_compartment_no_fast_path = ld_get_env_var(
 	    LD_COMPARTMENT_NO_FAST_PATH);
 #ifdef CHERI_STACK_TEMP_SAFETY
+		if (false) {
 	ld_cheri_stack_temp_safety = ld_get_env_var(LD_CHERI_STACK_TEMP_SAFETY);
+		}
 #endif
 	/*
 	 * DISABLE takes precedence over ENABLE.
