@@ -20,8 +20,19 @@
 
 #include "libc_private.h"
 
+/*
+	with CHERI_STACK_TEMP_SAFETY, mmap should return a capability without STORE_LOCAL.
+	however some TCB code needs STORE_LOCAL capabilities from mmap.
+	So when CHERI_STACK_TEMP_SAFETY is enabled, there is __mmap (for regular use, strips STORE_LOCAL), and __mmap_sl (only accessible by TCB, retains STORE_LOCAL)
+*/
+
+
 static __used void *
+#ifndef CHERI_STACK_TEMP_SAFETY
 __mmap(void *addr, size_t len, int prot, int flags, int fd, off_t offset)
+#else
+__mmap_sl(void *addr, size_t len, int prot, int flags, int fd, off_t offset)
+#endif
 {
 	void *ret;
 
@@ -44,5 +55,15 @@ __mmap(void *addr, size_t len, int prot, int flags, int fd, off_t offset)
 #endif
 	return (ret);
 }
+
+#ifdef CHERI_STACK_TEMP_SAFETY
+static __used void *
+__mmap(void *addr, size_t len, int prot, int flags, int fd, off_t offset)
+{
+	void *result = __mmap_sl(addr, len, prot, flags, fd, offset);
+	result = cheri_perms_clear(result, CHERI_PERM_STORE_LOCAL_CAP);
+	return result;
+}
+#endif
 
 __weak_reference(__mmap, mmap);
