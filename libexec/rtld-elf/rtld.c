@@ -487,6 +487,7 @@ static struct ld_env_var_desc ld_env_vars[] = {
 #ifdef CHERI_STACK_TEMP_SAFETY
 	LD_ENV_DESC(CHERI_STACK_TEMP_SAFETY, false),
 #endif
+#endif
 };
 
 const char *
