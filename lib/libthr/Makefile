@@ -1,6 +1,8 @@
 PACKAGE=	clibs
 SHLIBDIR?= /lib
 
+
+
 LIBADD=	c sys
 .if defined(COMPAT_libcompat) && ${COMPAT_libcompat} == "32"
 # XXX: work around gcc -m32 + bfd ld path issue for DT_NEEDED symbols.
@@ -18,6 +20,10 @@ FORTIFY_SOURCE=	0
 LIBTHR_SRCTOP:=	${.PARSEDIR}
 .endif
 .PATH: ${LIBTHR_SRCTOP}
+
+.if defined(CHERI_STACK_TEMP_SAFETY) && ${MACHINE_ABI:Mpurecap}
+CFLAGS+=-DCHERI_STACK_TEMP_SAFETY
+.endif
 
 .if ${MACHINE_ABI:Mpurecap} && ${MACHINE_CPUARCH} == "aarch64"
 SHARED_CFLAGS+=-DCHERI_LIB_C18N

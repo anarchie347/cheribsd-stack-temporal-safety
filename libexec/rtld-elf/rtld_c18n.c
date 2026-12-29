@@ -892,9 +892,8 @@ get_or_create_untrusted_stk(compart_id_t cid, struct stk_table **tablep)
 	stk = create_stk(size);
 
 #ifdef CHERI_STACK_TEMP_SAFETY
-	rtld_printf("MY MESSAGE HERE, %s\n", ld_cheri_stack_temp_safety);
 	if (ld_cheri_stack_temp_safety != NULL) {
-		rtld_printf("CLEARING\n");
+		rtld_printf("CLEARING GLOBAL IN RTLD\n");
     	stk = cheri_perms_clear(stk, CHERI_PERM_GLOBAL);
 	}
 #endif

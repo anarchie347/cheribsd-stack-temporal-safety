@@ -39,6 +39,9 @@
 
 #include <cheri/revoke.h>
 #include <cheri/libcaprevoke.h>
+#ifdef CHERI_STACK_TEMP_SAFETY
+#include <cheriintrin.h>
+#endif
 
 #include <machine/vmparam.h>
 
@@ -330,7 +333,6 @@ static spinlock_t mrs_init_lock = _SPINLOCK_INITIALIZER;
 	if (__isthreaded)			\
 		_SPINUNLOCK(x);			\
 })
-
 /*
  * Optionally apply strict bounds to pointers returned by malloc() and friends.
  * This is technically UB since it means that the pointer passed to free() is
@@ -343,13 +345,31 @@ static spinlock_t mrs_init_lock = _SPINLOCK_INITIALIZER;
  * would force a new allocation for each realloc() call, which can hurt quite a
  * bit.
  */
+
+static void mrs_printf(char *fmt, ...);
+
+// sl refers to STORE_LOCAL_CAP permission with the CHERI architecture.
 static void *
-mrs_bound_pointer(void *p, size_t size)
-{
+mrs_bound_pointer_keep_sl(void *p, size_t size) {
 	if (p != NULL && bound_pointers && size > 0)
 		p = cheri_bounds_set(p, size);
 	return (p);
 }
+
+static void *
+mrs_bound_pointer(void *p, size_t size)
+{
+	void *result = mrs_bound_pointer_keep_sl(p, size);
+#if defined(CHERI_STACK_TEMP_SAFETY) && defined(CHERI_LIB_C18N)
+	if (getenv("LD_CHERI_STACK_TEMP_SAFETY") != NULL) {
+		result = cheri_perms_clear(result, CHERI_PERM_STORE_LOCAL_CAP);
+		mrs_printf("stripping SL post-malloc\n");
+	}
+#endif
+	return result;
+}
+
+
 
 struct mrs_descriptor_slab_entry {
 	void *ptr;

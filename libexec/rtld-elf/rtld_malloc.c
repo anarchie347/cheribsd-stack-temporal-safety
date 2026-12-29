@@ -55,7 +55,6 @@
 #include "rtld_paths.h"
 #endif
 #include "rtld_malloc.h"
-
 /*
  * Pre-allocate mmap'ed pages
  */
@@ -304,9 +303,14 @@ morepages(int n)
 
 	offset = (uintptr_t)pagepool_start - rounddown2(
 	    (uintptr_t)pagepool_start, pagesz);
-
+#if defined(CHERI_STACK_TEMP_SAFETY)
+    // As of writing, this path is never followed
+	addr = mmap(0,n * pagesz, PROT_READ | PROT_WRITE,
+		MAP_ANON | MAP_PRIVATE, -1, 0);
+#else
 	addr = mmap(0, n * pagesz, PROT_READ | PROT_WRITE,
 	    MAP_ANON | MAP_PRIVATE, -1, 0);
+#endif
 	if (addr == MAP_FAILED) {
 #ifdef IN_RTLD
 		rtld_fdprintf(STDERR_FILENO, _BASENAME_RTLD ": morepages: "

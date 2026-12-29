@@ -49,6 +49,9 @@ SOBJS+=	libc_stubs.pico
 STATICOBJS+=	auxv.o
 
 STATICOBJS+=	interposing_table.o
+.if defined(CHERI_STACK_TEMP_SAFETY) && defined(CHERI_LIB_C18N)
+STATICOBJS+= mmap_c18n.o
+.endif
 .endif
 
 PSEUDO= \

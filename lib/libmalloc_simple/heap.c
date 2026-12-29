@@ -122,8 +122,18 @@ __morepages(int n)
 			    extra_start);
 	}
 
-	if ((newpp = mmap(0, size, PROT_READ|PROT_WRITE, MAP_ANON, -1,
-	    0)) == MAP_FAILED) {
+#ifdef CHERI_STACK_TEMP_SAFETY
+// When this library is built as part of LIBTHR, it must allocate memory with the STORE_LOCAL permission, requiring `mmap_sl`.
+#ifdef IN_LIBTHR
+	newpp = mmap_sl(0, size, PROT_READ|PROT_WRITE, MAP_ANON, -1, 0);
+#else
+	newpp = mmap(0, size, PROT_READ|PROT_WRITE, MAP_ANON, -1, 0);
+#endif
+#else
+	newpp = mmap(0, size, PROT_READ|PROT_WRITE, MAP_ANON, -1, 0);
+#endif
+
+	if (newpp == MAP_FAILED) {
 		error_printf("%s: mmap of pagepool failed\n", __func__);
 		return (0);
 	}

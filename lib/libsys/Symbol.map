@@ -10,4 +10,7 @@ FBSDprivate_1.0 {
 	freebsd11_lstat;
 	freebsd11_stat;
 	freebsd11_statfs;
+#if defined(CHERI_STACK_TEMP_SAFETY) && defined(__CHERI_PURE_CAPABILITY__) && defined(__aarch64__)
+	mmap_sl;
+#endif
 };

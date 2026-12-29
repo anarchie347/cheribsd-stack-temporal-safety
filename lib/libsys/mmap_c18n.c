@@ -16,6 +16,7 @@
 #include <cheriintrin.h>
 #include <stdlib.h>
 #include <string.h>
+#include<stdio.h>
 
 
 #include "libc_private.h"
@@ -28,10 +29,10 @@
 
 
 static __used void *
-#ifndef CHERI_STACK_TEMP_SAFETY
-__mmap(void *addr, size_t len, int prot, int flags, int fd, off_t offset)
-#else
+#if defined(CHERI_STACK_TEMP_SAFETY) && defined(CHERI_LIB_C18N)
 __mmap_sl(void *addr, size_t len, int prot, int flags, int fd, off_t offset)
+#else
+__mmap(void *addr, size_t len, int prot, int flags, int fd, off_t offset)
 #endif
 {
 	void *ret;
@@ -45,25 +46,27 @@ __mmap_sl(void *addr, size_t len, int prot, int flags, int fd, off_t offset)
 #ifdef __aarch64__
 		perms |= CHERI_PERM_EXECUTIVE;
 #endif
-#ifdef CHERI_STACK_TEMP_SAFETY
-	if (getenv("LD_CHERI_STACK_TEMP_SAFETY") != NULL) {
-    	perms |= CHERI_PERM_STORE_LOCAL_CAP;
-	}
-#endif
 		ret = cheri_perms_clear(ret, perms);
 	}
 #endif
 	return (ret);
 }
 
-#ifdef CHERI_STACK_TEMP_SAFETY
+#if defined(CHERI_STACK_TEMP_SAFETY) && defined(CHERI_LIB_C18N)
 static __used void *
 __mmap(void *addr, size_t len, int prot, int flags, int fd, off_t offset)
 {
 	void *result = __mmap_sl(addr, len, prot, flags, fd, offset);
-	result = cheri_perms_clear(result, CHERI_PERM_STORE_LOCAL_CAP);
+	//printf("hello this is my testing message\n");
+	if (getenv("LD_CHERI_STACK_TEMP_SAFETY") != NULL) {
+		result = __builtin_cheri_perms_and(result, ~CHERI_PERM_STORE_LOCAL_CAP);
+		//result = cheri_perms_clear(result, CHERI_PERM_STORE_LOCAL_CAP);
+	}
 	return result;
 }
 #endif
 
 __weak_reference(__mmap, mmap);
+#ifdef CHERI_STACK_TEMP_SAFETY
+__weak_reference(__mmap_sl, mmap_sl);
+#endif

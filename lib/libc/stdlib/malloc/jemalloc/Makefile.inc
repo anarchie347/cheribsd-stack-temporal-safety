@@ -11,6 +11,10 @@ CFLAGS+=-I${SRCTOP}/contrib/jemalloc/include -I${LIBC_SRCTOP}/stdlib/malloc/jema
 CFLAGS+=-D_USE_LG_VADDR_WIDE
 .endif
 
+.ifdef CHERI_STACK_TEMP_SAFETY
+CFLAGS+=-DCHERI_STACK_TEMP_SAFETY
+.endif
+
 .if ${MK_MALLOC_REVOCATION_SHIM} == yes
 MRS_REAL_PREFIX=__
 .endif
@@ -60,3 +64,4 @@ MLINKS+= \
 .if ${MK_MALLOC_PRODUCTION} != "no" || defined(MALLOC_PRODUCTION)
 CFLAGS+=	-DMALLOC_PRODUCTION
 .endif
+
