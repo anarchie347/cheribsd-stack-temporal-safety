@@ -32,10 +32,6 @@
 #endif
 #endif
 
-#if defined(CHERI_STACK_TEMP_SAFEFTY) && defined(CHERI_LIB_C18N)
-#include <cheriintrin.h>
-#endif
-
 /******************************************************************************/
 /* Data. */
 
@@ -101,11 +97,8 @@ os_pages_map(void *addr, size_t size, size_t alignment, bool *commit) {
 	 */
 	{
 		int prot = *commit ? PAGES_PROT_COMMIT : PAGES_PROT_DECOMMIT;
-#if defined(CHERI_STACK_TEMP_SAFEFTY) && defined(CHERI_LIB_C18N)
-		ret = mmap_sl(addr, size, prot, mmap_flags, -1, 0);
-#else
+
 		ret = mmap(addr, size, prot, mmap_flags, -1, 0);
-#endif
 	}
 	assert(ret != NULL);
 
@@ -236,11 +229,8 @@ pages_map(void *addr, size_t size, size_t alignment, bool *commit) {
 			assert(alignment_bits > 1);
 			flags |= MAP_ALIGNED(alignment_bits - 1);
 		}
-#if defined(CHERI_STACK_TEMP_SAFEFTY) && defined(CHERI_LIB_C18N)
-		void *ret = mmap_sl(addr, size, prot, flags, -1, 0);
-#else
+
 		void *ret = mmap(addr, size, prot, flags, -1, 0);
-#endif
 		if (ret == MAP_FAILED) {
 			ret = NULL;
 		} else {
@@ -301,13 +291,8 @@ pages_commit_impl(void *addr, size_t size, bool commit) {
 #else
 	{
 		int prot = commit ? PAGES_PROT_COMMIT : PAGES_PROT_DECOMMIT;
-#if defined(CHERI_STACK_TEMP_SAFEFTY) && defined(CHERI_LIB_C18N)
-		void *result = mmap_sl(addr, size, prot, mmap_flags | MAP_FIXED,
-		    -1, 0);
-#else
 		void *result = mmap(addr, size, prot, mmap_flags | MAP_FIXED,
 		    -1, 0);
-#endif
 		if (result == MAP_FAILED) {
 			return true;
 		}
