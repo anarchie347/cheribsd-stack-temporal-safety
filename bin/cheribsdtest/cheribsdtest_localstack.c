@@ -1,3 +1,4 @@
+#ifdef CHERI_STACK_TEMP_SAFETY
 #include <cheriintrin.h>
 #include <stdlib.h>
 #include <stdio.h>
@@ -8,7 +9,7 @@
 #ifdef __CHERI_PURE_CAPABILITY__
 
 CHERIBSDTEST(
-    localstack,
+    csts_localstack,
     "Check that stack capabilities are Local",
     .ct_flags = CT_FLAG_STDOUT_IGNORE
 )
@@ -22,7 +23,7 @@ CHERIBSDTEST(
 }
 
 CHERIBSDTEST(
-    no_sl_heap,
+    csts_no_sl_heap,
     "Check that heap capabiltiies do not have STORE_LOCAL",
     .ct_flags = CT_FLAG_STDOUT_IGNORE
 )
@@ -35,7 +36,7 @@ CHERIBSDTEST(
 }
 
 CHERIBSDTEST(
-    no_sl_mmap_anon,
+    csts_no_sl_mmap_anon,
     "Check that anonymous mmap regions do not have STORE_LOCAL",
     .ct_flags = CT_FLAG_STDOUT_IGNORE
 )
@@ -49,3 +50,4 @@ CHERIBSDTEST(
     cheribsdtest_success();
 }
 #endif
+#endif // CHERI_STACK_TEMP_SAFETY

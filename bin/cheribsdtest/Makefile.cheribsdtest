@@ -99,6 +99,7 @@ ELF_FEATURES+=	+cheric18n
 
 .ifdef CHERI_STACK_TEMP_SAFETY
 SRCS+= cheribsdtest_localstack.c
+CFLAGS+=-DCHERI_STACK_TEMP_SAFETY
 .endif
 
 .include <bsd.prog.mk>
