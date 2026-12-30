@@ -122,7 +122,7 @@ __morepages(int n)
 			    extra_start);
 	}
 
-#ifdef CHERI_STACK_TEMP_SAFETY
+#if defined(CHERI_STACK_TEMP_SAFETY) && defined(CHERI_LIB_C18N)
 // When this library is built as part of LIBTHR, it must allocate memory with the STORE_LOCAL permission, requiring `mmap_sl`.
 #ifdef IN_LIBTHR
 	newpp = mmap_sl(0, size, PROT_READ|PROT_WRITE, MAP_ANON, -1, 0);
@@ -131,7 +131,7 @@ __morepages(int n)
 #endif
 #else
 	newpp = mmap(0, size, PROT_READ|PROT_WRITE, MAP_ANON, -1, 0);
-#endif
+#endif // CHERI_STACK_TEMMP_SAFETY
 
 	if (newpp == MAP_FAILED) {
 		error_printf("%s: mmap of pagepool failed\n", __func__);

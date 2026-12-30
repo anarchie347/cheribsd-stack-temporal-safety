@@ -67,6 +67,6 @@ __mmap(void *addr, size_t len, int prot, int flags, int fd, off_t offset)
 #endif
 
 __weak_reference(__mmap, mmap);
-#ifdef CHERI_STACK_TEMP_SAFETY
+#if defined(CHERI_STACK_TEMP_SAFETY) && defined(CHERI_LIB_C18N)
 __weak_reference(__mmap_sl, mmap_sl);
 #endif

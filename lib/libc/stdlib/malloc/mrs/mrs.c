@@ -39,7 +39,7 @@
 
 #include <cheri/revoke.h>
 #include <cheri/libcaprevoke.h>
-#ifdef CHERI_STACK_TEMP_SAFETY
+#if defined(CHERI_STACK_TEMP_SAFETY) && defined(CHERI_LIB_C18N)
 #include <cheriintrin.h>
 #endif
 

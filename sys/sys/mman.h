@@ -352,7 +352,7 @@ int	mlock(const void *, size_t);
 #define	_MMAP_DECLARED
 void *	mmap(void *, size_t, int, int, int, off_t);
 #endif
-#ifdef CHERI_STACK_TEMP_SAFETY
+#if defined(CHERI_STACK_TEMP_SAFETY) && defined(CHERI_LIB_C18N)
 void * mmap_sl(void *, size_t, int, int, int, off_t);
 #endif
 int	mprotect(void *, size_t, int);

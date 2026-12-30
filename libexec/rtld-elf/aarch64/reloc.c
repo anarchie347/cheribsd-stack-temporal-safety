@@ -272,7 +272,7 @@ _rtld_relocate_nonplt_self(Elf_Dyn *dynp, Elf_Auxinfo *aux)
 			*(uintcap_t *)where = init_cap_from_fragment(where,
 			    relocbase, pcc, (Elf_Addr)(uintptr_t)relocbase,
 			    rela->r_addend, use_code_bounds);
-// #ifdef CHERI_STACK_TEMP_SAFETY
+// #if defined(CHERI_STACK_TEMP_SAFETY) && defined(CHERI_LIB_C18N)
 // 			if (ld_cheri_stack_temp_safety) {
 // 				*where = (Elf_addr *)cheri_perms_clear(*where, CHERI_PERM_STORE_LOCAL_CAP);
 // 			}

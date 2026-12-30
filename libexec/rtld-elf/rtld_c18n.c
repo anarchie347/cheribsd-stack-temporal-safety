@@ -150,7 +150,7 @@ const char *ld_compartment_switch_count;
 /* Do not use the fast paths in trampolines for self-transitions */
 const char *ld_compartment_no_fast_path;
 
-#ifdef CHERI_STACK_TEMP_SAFETY
+#if defined(CHERI_STACK_TEMP_SAFETY) && defined(CHERI_LIB_C18N)
 /* enable cheri stack temp safety */
 const char *ld_cheri_stack_temp_safety = NULL;
 #endif
@@ -891,7 +891,7 @@ get_or_create_untrusted_stk(compart_id_t cid, struct stk_table **tablep)
 	size = C18N_STACK_SIZE;
 	stk = create_stk(size);
 
-#ifdef CHERI_STACK_TEMP_SAFETY
+#if defined(CHERI_STACK_TEMP_SAFETY) && defined(CHERI_LIB_C18N)
 	if (ld_cheri_stack_temp_safety != NULL) {
 		rtld_printf("CLEARING GLOBAL IN RTLD\n");
     	stk = cheri_perms_clear(stk, CHERI_PERM_GLOBAL);
