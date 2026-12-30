@@ -71,10 +71,6 @@
 #include "libc_private.h"
 #include "thr_private.h"
 
-#if defined(CHERI_STACK_TEMP_SAFETY) && defined(CHERI_LIB_C18N)
-#include <cheriintrin.h>
-#endif
-
 char		*_usrstack;
 struct pthread	*_thr_initial;
 int		_libthr_debug;
@@ -418,10 +414,7 @@ init_main_thread(struct pthread *thread)
 	    -1, 0) == MAP_FAILED)
 		PANIC("Cannot allocate red zone for initial thread");
 #endif
-#if defined(CHERI_STACK_TEMP_SAFETY) && defined(CHERI_LIB_C18N)
-	cheri_perms_t thread_perms = cheri_perms_get((void *)thread);
-	stdout_debug("init_thread_main: 'thread' has sl: %d", thread_perms & CHERI_PERM_STORE_LOCAL_CAP);
-#endif
+
 	/*
 	 * Mark the stack as an application supplied stack so that it
 	 * isn't deallocated.

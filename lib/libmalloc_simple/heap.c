@@ -126,6 +126,7 @@ __morepages(int n)
 // When this library is built as part of LIBTHR, it must allocate memory with the STORE_LOCAL permission, requiring `mmap_sl`.
 #ifdef IN_LIBTHR
 	newpp = mmap_sl(0, size, PROT_READ|PROT_WRITE, MAP_ANON, -1, 0);
+	error_printf("libmalloc_simple/heap.c made a call to mmap_sl\n");
 #else
 	newpp = mmap(0, size, PROT_READ|PROT_WRITE, MAP_ANON, -1, 0);
 #endif
