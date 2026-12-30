@@ -98,7 +98,7 @@ ELF_FEATURES+=	+cheric18n
 .endif
 
 .ifdef CHERI_STACK_TEMP_SAFETY
-SRCS+= cheribsdtest_localstack.c
+SRCS+= cheribsdtest_stack_temp_safety.c
 CFLAGS+=-DCHERI_STACK_TEMP_SAFETY
 .endif
 
