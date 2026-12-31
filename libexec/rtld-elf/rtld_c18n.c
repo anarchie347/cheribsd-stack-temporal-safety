@@ -626,6 +626,16 @@ tramp_should_include(const Plt_Entry *plt, compart_id_t caller,
 	if (string_base_search(&comparts.data[caller].trusts, sym))
 		return (false);
 
+// As of currently, C18N has no built-in way to specify in a policy that a function is compartment-private.
+// This is hacky one-off solution restricting mmap_sl function in libsys (in TCB) to be private to the TCB compartment
+#ifdef CHERI_STACK_TEMP_SAFETY
+	if (ld_cheri_stack_temp_safety) {
+		if (strcmp(sym, "mmap_sl") == 0) {
+			rtld_fatal("c18n: (custom) Policy violation: mmap_sl is not callable outside the TCB");
+		}
+	}
+#endif
+
 	if (evaluate_rules(caller, callee, sym))
 		return (true);
 

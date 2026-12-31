@@ -49,5 +49,17 @@ CHERIBSDTEST(
 
     cheribsdtest_success();
 }
+
+CHERIBSDTEST(
+    csts_mmapsl_restricted,
+    "Check that non-TCB compartments cannot call mmap_sl in libsys",
+    .ct_flags = CT_FLAG_STDOUT_IGNORE
+)
+{
+    //mmap_sl(NULL, getpagesize(), PROT_READ | PROT_WRITE, MAP_ANON  MAP_SHARED, -1, 0);
+
+    cheribsdtest_failure_err("mmap_sl was not restricted to TCB");
+}
+
 #endif
 #endif // CHERI_STACK_TEMP_SAFETY

@@ -100,6 +100,9 @@ ELF_FEATURES+=	+cheric18n
 .ifdef CHERI_STACK_TEMP_SAFETY
 SRCS+= cheribsdtest_stack_temp_safety.c
 CFLAGS+=-DCHERI_STACK_TEMP_SAFETY
+CFLAGS+=-DCHERI_LIB_C18N
+# LIBADD+= sys
+ELF_FEATURES+= +cheric18n
 .endif
 
 .include <bsd.prog.mk>
