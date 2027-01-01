@@ -1,12 +1,15 @@
-#ifdef CHERI_STACK_TEMP_SAFETY
+#if defined(__CHERI_PURE_CAPABILITY__) && defined(CHERI_STACK_TEMP_SAFETY)
 #include <cheriintrin.h>
 #include <stdlib.h>
 #include <stdio.h>
 #include <unistd.h>
 #include <sys/mman.h>
 #include "cheribsdtest.h"
+#include <sys/wait.h>
+#include <unistd.h>
 
-#ifdef __CHERI_PURE_CAPABILITY__
+
+
 
 CHERIBSDTEST(
     csts_localstack,
@@ -53,13 +56,32 @@ CHERIBSDTEST(
 CHERIBSDTEST(
     csts_mmapsl_restricted,
     "Check that non-TCB compartments cannot call mmap_sl in libsys",
-    .ct_flags = CT_FLAG_STDOUT_IGNORE
+    .ct_flags = CT_FLAG_STDOUT_IGNORE,
 )
 {
-    //mmap_sl(NULL, getpagesize(), PROT_READ | PROT_WRITE, MAP_ANON  MAP_SHARED, -1, 0);
-
-    cheribsdtest_failure_err("mmap_sl was not restricted to TCB");
+    // calling mmap_sl from outside the TCB causes rtld to cause a process exit with status 1
+    // cheribsdtest has no builtin way to 'pass if the child calls exit()'
+    //the child exit-ing will be a test fail, therefore use fork
+    const int EXPECTED_EXIT_STATUS = 1;
+    int pg_size = getpagesize();
+    pid_t cpid = fork();
+    if (cpid < 0) {
+        cheribsdtest_failure_err("Error calling fork when runnign test");
+    }
+    else if (cpid == 0) {
+        // child
+        mmap_sl(NULL, pg_size, PROT_READ | PROT_WRITE, MAP_ANON | MAP_SHARED, -1, 0);
+        
+    } else {
+        int status = -1;
+        int wait_result = waitpid(cpid, &status, 0);
+        if (wait_result == -1) {
+            cheribsdtest_failure_err("Error waiting on child process when running test");
+        }
+        int exit_status = WEXITSTATUS(status);
+        CHERIBSDTEST_VERIFY2(exit_status == EXPECTED_EXIT_STATUS, "mmap_sl was callable from outside the TCB");
+        cheribsdtest_success();
+    }
 }
 
 #endif
-#endif // CHERI_STACK_TEMP_SAFETY

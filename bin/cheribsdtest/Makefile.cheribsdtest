@@ -97,12 +97,20 @@ CFLAGS+=	-DCHERIBSD_C18N_TESTS
 ELF_FEATURES+=	+cheric18n
 .endif
 
-.ifdef CHERI_STACK_TEMP_SAFETY
+.if defined(CHERI_STACK_TEMP_SAFETY) && ${MACHINE_ABI:Mpurecap} && defined(CHERIBSD_C18N_TESTS)
 SRCS+= cheribsdtest_stack_temp_safety.c
 CFLAGS+=-DCHERI_STACK_TEMP_SAFETY
 CFLAGS+=-DCHERI_LIB_C18N
-# LIBADD+= sys
-ELF_FEATURES+= +cheric18n
+
+# Have to explicity link against libsys as one of the temp safety tests requires a libsys function that doesn't have a libc wrapper
+LIBADD+= sys
+
+# BAD, properly link this
+LDFLAGS+=-Wl,--allow-shlib-undefined
+
+# Explicitly link against rtld as libsys calls rtld-specific functions
+# Not worked out how to do this yet. hacky fix of allow shlib undefined in use currenty
+#OBJS+=../../../libexec/ld-elf.so.1 
 .endif
 
 .include <bsd.prog.mk>
